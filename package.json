@@ -6,13 +6,13 @@
   "private": true,
   "dependencies": {},
   "devDependencies": {
-    "@nx/js": "21.1.3",
-    "@swc-node/register": "~1.9.1",
-    "@swc/core": "~1.5.7",
-    "@swc/helpers": "~0.5.11",
-    "nx": "21.1.3",
+    "@nx/js": "22.5.4",
+    "@swc-node/register": "1.11.1",
+    "@swc/core": "1.15.8",
+    "@swc/helpers": "0.5.19",
+    "nx": "22.5.4",
     "tslib": "^2.3.0",
-    "typescript": "~5.7.2"
+    "typescript": "5.9.3"
   },
   "workspaces": [
     "packages/*"
@@ -33,14 +33,18 @@
       },
       "third": {
         "executor": "nx:run-commands",
-        "dependsOn": ["dev"],
+        "dependsOn": [
+          "dev"
+        ],
         "options": {
           "command": "echo \"$(date) third task starting\" && sleep 5 && echo \"$(date) third task done\""
         }
       },
       "fourth": {
         "executor": "nx:run-commands",
-        "dependsOn": ["dev"],
+        "dependsOn": [
+          "dev"
+        ],
         "options": {
           "command": "echo \"$(date) fourth task starting\" && sleep 5 && echo \"$(date) fourth task done\""
         }
@@ -53,29 +57,31 @@
         }
       },
       "finish-when-ready": {
-          "executor": "nx:run-commands",
-          "options": {
-              "commands": [
-                  "sleep 5 && echo 'FINISHED'",
-                  "echo 'READY'"
-              ],
-              "readyWhen": "READY",
-              "parallel": true
-          }
-      },      
+        "executor": "nx:run-commands",
+        "options": {
+          "commands": [
+            "sleep 5 && echo 'FINISHED'",
+            "echo 'READY'"
+          ],
+          "readyWhen": "READY",
+          "parallel": true
+        }
+      },
       "finish-when-ready-single": {
-          "executor": "nx:run-commands",
-          "options": {
-              "commands": [
-                  "echo 'READY' && sleep 5 && echo 'FINISHED'"
-              ],
-              "readyWhen": "READY",
-              "parallel": true
-          }
-      },      
+        "executor": "nx:run-commands",
+        "options": {
+          "commands": [
+            "echo 'READY' && sleep 5 && echo 'FINISHED'"
+          ],
+          "readyWhen": "READY",
+          "parallel": true
+        }
+      },
       "waitForDevReadyWhen": {
         "executor": "nx:run-commands",
-        "dependsOn": ["devReadyWhen"],
+        "dependsOn": [
+          "devReadyWhen"
+        ],
         "options": {
           "command": "echo \"$(date) waitForDev task starting\" && sleep 5 && echo \"$(date) waitForDev task done\""
         }
@@ -87,13 +93,18 @@
             "echo \"$(date) READY1\"",
             "echo \"$(date) devReadyWhen starting loop\" && while true; do sleep 15; echo \"$(date) devReadyWhen ready for connections\" && echo \"$(date) READY2\"; done"
           ],
-          "readyWhen": ["READY1", "READY2"],
+          "readyWhen": [
+            "READY1",
+            "READY2"
+          ],
           "parallel": true
         }
       },
       "waitForDevReadyWhenContinuous": {
         "executor": "nx:run-commands",
-        "dependsOn": ["devReadyWhenContinuous"],
+        "dependsOn": [
+          "devReadyWhenContinuous"
+        ],
         "options": {
           "command": "echo \"$(date) waitForDevReadyWhenContinuous task starting\" && sleep 5 && echo \"$(date) waitForDevReadyWhenContinuous task done\""
         }
@@ -106,7 +117,10 @@
             "echo \"$(date) READY1\"",
             "echo \"$(date) devReadyWhenContinuous starting loop\" && while true; do sleep 10; echo \"$(date) devReadyWhenContinuous ready for connections\" && echo \"$(date) READY2\"; done"
           ],
-          "readyWhen": ["READY1", "READY2"],
+          "readyWhen": [
+            "READY1",
+            "READY2"
+          ],
           "parallel": true
         }
       },
@@ -123,7 +137,7 @@
           "command": "bash ./parentinlinecommand.sh",
           "cwd": "{workspaceRoot}"
         }
-      },  
+      },
       "parent-run-child-script-target-direct": {
         "executor": "nx:run-commands",
         "options": {
@@ -137,7 +151,7 @@
           "command": "nx run child-inline-command",
           "cwd": "{workspaceRoot}"
         }
-      },      
+      },
       "child-script": {
         "executor": "nx:run-commands",
         "options": {
