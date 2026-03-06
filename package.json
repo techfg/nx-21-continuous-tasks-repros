@@ -6,11 +6,11 @@
   "private": true,
   "dependencies": {},
   "devDependencies": {
-    "@nx/js": "22.5.4",
+    "@nx/js": "22.6.0-pr.34721.53ed28a",
     "@swc-node/register": "1.11.1",
     "@swc/core": "1.15.8",
     "@swc/helpers": "0.5.19",
-    "nx": "22.5.4",
+    "nx": "22.6.0-pr.34721.53ed28a",
     "tslib": "^2.3.0",
     "typescript": "5.9.3"
   },
